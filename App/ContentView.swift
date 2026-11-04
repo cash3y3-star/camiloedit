@@ -136,7 +136,7 @@ struct ContentView: View {
 
     private var emptyState: some View {
         VStack(spacing: 18) {
-            Text("CamiloRey")
+            Text("CamiloEdit")
                 .font(.system(size: 26, weight: .heavy))
                 .tracking(2)
             Text("Importa una captura, toca un texto detectado y cámbialo conservando su estilo.")

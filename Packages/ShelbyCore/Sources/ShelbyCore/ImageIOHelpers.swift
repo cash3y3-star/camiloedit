@@ -52,7 +52,7 @@ public enum ImageExporter {
         guard let dest = CGImageDestinationCreateWithData(data as CFMutableData, type.identifier as CFString, 1, nil) else {
             throw ShelbyError.cannotEncode
         }
-        let software = "CamiloRey"
+        let software = "CamiloEdit"
         var props: [CFString: Any] = [
             kCGImagePropertyTIFFDictionary: [
                 kCGImagePropertyTIFFImageDescription: Provenance.metadataText,

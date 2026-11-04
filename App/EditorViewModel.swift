@@ -211,7 +211,7 @@ final class EditorViewModel: ObservableObject {
 enum PhotoSaver {
     struct Denied: LocalizedError {
         var errorDescription: String? {
-            "No hay permiso para guardar en Fotos. Actívalo en Ajustes > CamiloRey > Fotos."
+            "No hay permiso para guardar en Fotos. Actívalo en Ajustes > CamiloEdit > Fotos."
         }
     }
 

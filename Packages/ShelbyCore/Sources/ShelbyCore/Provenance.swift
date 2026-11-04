@@ -29,10 +29,10 @@ public enum MarkStyle: String, CaseIterable, Codable {
 ///
 /// Todo se dibuja encima: la imagen conserva su resolución y dimensiones.
 public enum Provenance {
-    public static let sealText = "Editada · CamiloRey"
-    public static let stripText = "EDITADA · CamiloRey"
+    public static let sealText = "Editada · CamiloEdit"
+    public static let stripText = "EDITADA · CamiloEdit"
     public static let tagText = "editado"
-    public static let metadataText = "Imagen EDITADA con CamiloRey. No es un documento original."
+    public static let metadataText = "Imagen EDITADA con CamiloEdit. No es un documento original."
 
     static let keywords: [String] = [
         // Pagos, bancos y comprobantes
