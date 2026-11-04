@@ -1,48 +1,11 @@
 import CoreGraphics
 import Foundation
-
-/// Estilo de la identificación visible en capturas de comprobantes, apuestas, saldos y registros.
-public enum MarkStyle: String, CaseIterable, Codable {
-    /// Píldora pequeña en la esquina más despejada de la imagen.
-    case cornerSeal
-    /// Línea fina en el borde inferior.
-    case thinStrip
-    /// Solo la etiqueta pequeña junto a cada zona cambiada.
-    case inlineTag
-
     public var label: String {
-        switch self {
-        case .cornerSeal: return "Sello en esquina"
-        case .thinStrip: return "Franja fina"
-        case .inlineTag: return "Solo etiqueta"
+        switch self 
+    
         }
     }
 }
-
-/// Identifica las imágenes exportadas como EDITADAS.
-///
-/// - Siempre: aviso en los metadatos del archivo.
-/// - Imágenes normales (chats, publicaciones, apps): sin marca visible.
-/// - Comprobantes, apuestas, saldos y registros financieros: identificación visible y discreta.
-///   Siempre lleva una etiqueta pequeña "editado" junto a cada zona cambiada (no se puede recortar
-///   sin recortar el cambio) y, según el estilo elegido, un sello en una esquina o una franja fina.
-///
-/// Todo se dibuja encima: la imagen conserva su resolución y dimensiones.
-public enum Provenance {
-    public static let sealText = "Editada · CamiloEdit"
-    public static let stripText = "EDITADA · CamiloEdit"
-    public static let tagText = "editado"
-    public static let metadataText = "Imagen EDITADA con CamiloEdit. No es un documento original."
-
-    /// true si los textos parecen un comprobante, apuesta, saldo o registro financiero.
-    /// Usa varias señales a la vez (ver `DocumentDetector`); una palabra suelta no basta.
-    public static func looksLikeDocument(_ texts: [String]) -> Bool {
-        DocumentDetector.analyze(texts: texts).isDocument
-    }
-
-    /// Igual, pero aprovechando las posiciones de los textos (estructura de comprobante).
-    public static func looksLikeDocument(_ detections: [DetectedText], imageWidth: CGFloat) -> Bool {
-        DocumentDetector.analyze(detections, imageWidth: imageWidth).isDocument
     }
 
     public static func stamp(_ image: CGImage, editedRects: [CGRect], documentLike: Bool,
