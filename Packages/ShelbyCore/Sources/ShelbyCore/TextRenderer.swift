@@ -121,10 +121,16 @@ public enum TextLayout {
     public static func fitted(_ text: String, style: FontStyle, maxWidth: CGFloat, minScale: CGFloat = 0.5) -> FontStyle {
         let b = TextRenderer.inkBounds(text, style: style)
         guard maxWidth > 0, b.width > maxWidth else { return style }
-        let k = max(minScale, maxWidth / b.width)
         var s = style
-        s.size *= k
-        s.tracking *= k
+        var k = max(minScale, maxWidth / b.width)
+        // El ancho no escala de forma perfectamente lineal (métricas por tamaño): afinar unas veces.
+        for _ in 0..<4 {
+            s.size = style.size * k
+            s.tracking = style.tracking * k
+            let w = TextRenderer.inkBounds(text, style: s).width
+            if w <= maxWidth || k <= minScale { break }
+            k = max(minScale, k * maxWidth / w * 0.995)
+        }
         return s
     }
 

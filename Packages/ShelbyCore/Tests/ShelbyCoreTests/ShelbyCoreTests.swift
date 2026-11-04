@@ -174,9 +174,18 @@ final class LayoutTests: XCTestCase {
 
     func testFitShrinksLongText() {
         let style = FontStyle(size: 40)
-        let fitted = TextLayout.fitted("Un texto bastante más largo", style: style, maxWidth: 200)
+        let text = "Un texto bastante más largo"
+        let full = TextRenderer.inkBounds(text, style: style).width
+        let target = full * 0.7
+        let fitted = TextLayout.fitted(text, style: style, maxWidth: target)
         XCTAssertLessThan(fitted.size, 40)
-        XCTAssertLessThanOrEqual(TextRenderer.inkBounds("Un texto bastante más largo", style: fitted).width, 200.5)
+        XCTAssertLessThanOrEqual(TextRenderer.inkBounds(text, style: fitted).width, target + 0.5)
+    }
+
+    func testFitNeverGoesBelowHalfSize() {
+        let style = FontStyle(size: 40)
+        let fitted = TextLayout.fitted("Un texto bastante más largo", style: style, maxWidth: 50)
+        XCTAssertEqual(fitted.size, 20, accuracy: 0.01)
     }
 
     func testAvailableWidthStopsAtNeighbor() {

@@ -1,5 +1,6 @@
 import ShelbyCore
 import SwiftUI
+import UIKit
 
 /// Panel inferior: texto nuevo y ajustes de estilo (tamaño, grosor, familia, color, espaciado…).
 struct EditPanel: View {
