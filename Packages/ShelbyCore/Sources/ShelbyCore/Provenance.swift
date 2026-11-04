@@ -34,34 +34,15 @@ public enum Provenance {
     public static let tagText = "editado"
     public static let metadataText = "Imagen EDITADA con CamiloEdit. No es un documento original."
 
-    static let keywords: [String] = [
-        // Pagos, bancos y comprobantes
-        "comprobante", "transferencia", "transferiste", "recibo", "factura", "pago", "pagado", "pagaste",
-        "saldo", "referencia", "banco", "cuenta", "nequi", "daviplata", "bancolombia", "davivienda",
-        "transacción", "transaccion", "aprobado", "aprobada", "exitosa", "exitoso", "total", "monto",
-        "valor", "depósito", "deposito", "retiro", "envío", "envio", "enviaste", "recibiste", "nit",
-        "cédula", "cedula", "consignación", "consignacion", "movimiento", "certificado", "disponible",
-        // Apuestas
-        "apuesta", "apostado", "cuota", "ganancia", "ganancias", "premio", "ticket", "cupón", "cupon",
-        "boleto", "pago potencial", "posible ganancia", "combinada", "parlay", "rushbet", "wplay",
-        "betplay", "codere", "betsson", "stake", "bet365", "momio", "cashout", "cash out",
-        // Inglés
-        "receipt", "payment", "transfer", "invoice", "balance", "amount", "paid", "transaction",
-        "bet", "odds", "payout", "winnings", "wager"
-    ]
-
-    /// true si los textos detectados se parecen a un comprobante, apuesta, saldo o registro financiero.
+    /// true si los textos parecen un comprobante, apuesta, saldo o registro financiero.
+    /// Usa varias señales a la vez (ver `DocumentDetector`); una palabra suelta no basta.
     public static func looksLikeDocument(_ texts: [String]) -> Bool {
-        let joined = " " + texts.joined(separator: " ").lowercased() + " "
-        let hits = keywords.filter { k in
-            // Palabras cortas solo como palabra completa ("bet" no debe contar en "alfabeto").
-            k.count <= 4 ? joined.range(of: "\\b\(NSRegularExpression.escapedPattern(for: k))\\b",
-                                        options: .regularExpression) != nil
-                         : joined.contains(k)
-        }.count
-        let money = joined.range(of: #"(\$|cop|usd|€)\s?\d|\d[\d.,]*\s?(cop|usd|€)|\d{1,3}([.,]\d{3})+"#,
-                                 options: .regularExpression) != nil
-        return hits >= 2 || (hits >= 1 && money)
+        DocumentDetector.analyze(texts: texts).isDocument
+    }
+
+    /// Igual, pero aprovechando las posiciones de los textos (estructura de comprobante).
+    public static func looksLikeDocument(_ detections: [DetectedText], imageWidth: CGFloat) -> Bool {
+        DocumentDetector.analyze(detections, imageWidth: imageWidth).isDocument
     }
 
     public static func stamp(_ image: CGImage, editedRects: [CGRect], documentLike: Bool,

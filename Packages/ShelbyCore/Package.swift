@@ -9,6 +9,7 @@ let package = Package(
     ],
     targets: [
         .target(name: "ShelbyCore"),
-        .testTarget(name: "ShelbyCoreTests", dependencies: ["ShelbyCore"])
+        .testTarget(name: "ShelbyCoreTests", dependencies: ["ShelbyCore"],
+                    resources: [.copy("Fixtures")])
     ]
 )

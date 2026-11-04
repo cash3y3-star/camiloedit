@@ -178,13 +178,13 @@ final class EditorViewModel: ObservableObject {
 
     func export(_ format: ExportFormat, markStyle: MarkStyle) {
         guard let state = history.current, !state.editedRects.isEmpty else { return }
-        let texts = detections.map(\.text)
+        let found = detections
         let avoid = detections.map(\.rect)
         busy = "Exportando…"
         Task {
             do {
                 let result = try await Task.detached(priority: .userInitiated) { () throws -> (Data, Bool) in
-                    let doc = Provenance.looksLikeDocument(texts)
+                    let doc = Provenance.looksLikeDocument(found, imageWidth: CGFloat(state.image.width))
                     let stamped = Provenance.stamp(state.image, editedRects: state.editedRects, documentLike: doc,
                                                    style: markStyle, avoid: avoid)
                     return (try ImageExporter.encode(stamped, as: format), doc)
