@@ -262,9 +262,10 @@ final class ProvenanceTests: XCTestCase {
         return n
     }
 
-    private func diffBounds(_ a: ImageBuffer, _ b: ImageBuffer) -> CGRect {
+    private func diffBounds(_ a: ImageBuffer, _ b: ImageBuffer, in area: CGRect) -> CGRect {
+        let p = PixelRect(area, clampedTo: a.width, a.height)
         var r = CGRect.null
-        for y in 0..<a.height { for x in 0..<a.width where a.pixel(x, y) != b.pixel(x, y) {
+        for y in p.y..<(p.y + p.height) { for x in p.x..<(p.x + p.width) where a.pixel(x, y) != b.pixel(x, y) {
             r = r.union(CGRect(x: x, y: y, width: 1, height: 1))
         } }
         return r
@@ -326,7 +327,7 @@ final class ProvenanceTests: XCTestCase {
 
     func testThinStripIsThin() throws {
         let (a, b) = try stamped(.thinStrip)
-        let bottom = diffBounds(a, b).intersection(CGRect(x: 0, y: 2300, width: 1170, height: 232))
+        let bottom = diffBounds(a, b, in: CGRect(x: 0, y: 2300, width: 1170, height: 232))
         XCTAssertLessThanOrEqual(bottom.height, 2532 * 0.014 + 1)
         XCTAssertEqual(bottom.width, 1170)
     }
