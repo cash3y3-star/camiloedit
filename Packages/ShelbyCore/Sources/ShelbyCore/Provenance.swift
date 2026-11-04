@@ -4,13 +4,13 @@ import Foundation
 /// Identifica las imágenes exportadas como EDITADAS.
 ///
 /// - Siempre: aviso en los metadatos del archivo.
-/// - Si la captura parece un comprobante, recibo o registro: franja visible "EDITADA · SHELBY PHOTO EDIT"
+/// - Si la captura parece un comprobante, recibo o registro: franja visible "EDITADA · CamiloRey"
 ///   y una etiqueta "EDITADO" junto a cada zona cambiada, para que no pase por auténtica.
 /// - Imágenes normales (chats, publicaciones, apps): sin marca visible.
 public enum Provenance {
-    public static let bannerText = "EDITADA · SHELBY PHOTO EDIT"
+    public static let bannerText = "EDITADA · CamiloRey"
     public static let tagText = "EDITADO"
-    public static let metadataText = "Imagen EDITADA con SHELBY PHOTO EDIT. No es un documento original."
+    public static let metadataText = "Imagen EDITADA con CamiloRey. No es un documento original."
 
     static let keywords: [String] = [
         "comprobante", "transferencia", "transferiste", "recibo", "factura", "pago", "pagado", "pagaste",

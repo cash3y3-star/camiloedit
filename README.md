@@ -1,4 +1,4 @@
-# SHELBY PHOTO EDIT
+# CamiloRey (antes SHELBY PHOTO EDIT)
 
 Editor de textos en capturas de pantalla para iPhone. Detecta los textos con Apple Vision,
 borra el texto elegido reconstruyendo el fondo con los píxeles vecinos y escribe el nuevo
@@ -19,7 +19,7 @@ Todo se procesa en el teléfono: no usa internet ni servicios externos.
 | Ajustes manuales | Tamaño, grosor, familia, espaciado, color, opacidad y alineación, con vista previa en vivo. |
 | Deshacer y rehacer | Historial de 20 pasos. |
 | Exportar | PNG (sin pérdida) o JPEG con las mismas dimensiones; se guarda en Fotos. |
-| Marca EDITADA | Las imágenes normales se guardan sin marca visible (solo un aviso en los metadatos). Si la captura parece un comprobante o documento (pago, saldo, transferencia y montos), lleva la franja "EDITADA · SHELBY PHOTO EDIT" y una etiqueta "EDITADO" en cada zona cambiada. |
+| Marca EDITADA | Las imágenes normales se guardan sin marca visible (solo un aviso en los metadatos). Si la captura parece un comprobante o documento (pago, saldo, transferencia y montos), lleva la franja "EDITADA · CamiloRey" y una etiqueta "EDITADO" en cada zona cambiada. |
 
 Fuera de las zonas editadas (y de la marca, en comprobantes), los píxeles exportados en PNG son idénticos
 al original (lo comprueban las pruebas).
@@ -84,7 +84,7 @@ Se usa **Sideloadly**, que firma la app con tu Apple ID gratuito.
 5. En el iPhone: **Ajustes > General > VPN y gestión de dispositivos**, toca tu correo y **Confiar**.
 6. En iOS 16 o más nuevo: **Ajustes > Privacidad y seguridad > Modo de desarrollador**, actívalo
    y reinicia cuando lo pida.
-7. Abre **Shelby Photo**.
+7. Abre **CamiloRey**.
 
 Con un Apple ID gratuito la app deja de abrir a los **7 días**. Para renovarla, conecta el
 iPhone y repite el paso 4 (no se pierde nada).
