@@ -8,6 +8,7 @@ struct ContentView: View {
     @State private var showPhotos = false
     @State private var showFiles = false
     @State private var photoItem: PhotosPickerItem?
+    @AppStorage("markStyle") private var markStyle: MarkStyle = .cornerSeal
 
     private let background = Color(red: 0.06, green: 0.06, blue: 0.08)
 
@@ -104,8 +105,15 @@ struct ContentView: View {
                     .disabled(!vm.canRedo || vm.busy != nil)
                     .accessibilityLabel("REHACER")
                 Menu {
-                    Button("PNG (sin pérdida)") { vm.export(.png) }
-                    Button("JPEG (calidad alta)") { vm.export(.jpeg(quality: 0.95)) }
+                    Section("Guardar en Fotos") {
+                        Button("PNG (sin pérdida)") { vm.export(.png, markStyle: markStyle) }
+                        Button("JPEG (calidad alta)") { vm.export(.jpeg(quality: 0.95), markStyle: markStyle) }
+                    }
+                    Section("Marca en comprobantes, apuestas y saldos") {
+                        Picker("Estilo de marca", selection: $markStyle) {
+                            ForEach(MarkStyle.allCases, id: \.self) { Text($0.label).tag($0) }
+                        }
+                    }
                 } label: {
                     Text("EXPORTAR").font(.subheadline.weight(.bold))
                 }

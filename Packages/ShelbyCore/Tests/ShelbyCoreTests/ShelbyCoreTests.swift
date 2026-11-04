@@ -254,34 +254,103 @@ final class RecognitionTests: XCTestCase {
 }
 
 final class ProvenanceTests: XCTestCase {
+    /// Cuenta píxeles distintos al original dentro de un rectángulo.
+    private func changed(_ a: ImageBuffer, _ b: ImageBuffer, _ r: CGRect) -> Int {
+        let p = PixelRect(r, clampedTo: a.width, a.height)
+        var n = 0
+        for y in p.y..<(p.y + p.height) { for x in p.x..<(p.x + p.width) where a.pixel(x, y) != b.pixel(x, y) { n += 1 } }
+        return n
+    }
+
+    private func diffBounds(_ a: ImageBuffer, _ b: ImageBuffer) -> CGRect {
+        var r = CGRect.null
+        for y in 0..<a.height { for x in 0..<a.width where a.pixel(x, y) != b.pixel(x, y) {
+            r = r.union(CGRect(x: x, y: y, width: 1, height: 1))
+        } }
+        return r
+    }
+
+    private let edit = CGRect(x: 600, y: 900, width: 260, height: 60)
+
+    private func stamped(_ style: MarkStyle, base: ImageBuffer? = nil, avoid: [CGRect] = []) throws -> (ImageBuffer, ImageBuffer) {
+        let buf = base ?? ImageBuffer(width: 1170, height: 2532, fill: .white)
+        let img = try XCTUnwrap(buf.makeCGImage())
+        let out = Provenance.stamp(img, editedRects: [edit], documentLike: true, style: style, avoid: avoid)
+        return (buf, try XCTUnwrap(ImageBuffer(cgImage: out)))
+    }
+
     func testDocumentDetection() {
         XCTAssertTrue(Provenance.looksLikeDocument(["Comprobante de pago", "$ 50.000"]))
         XCTAssertTrue(Provenance.looksLikeDocument(["Transferencia exitosa", "Nequi"]))
+        XCTAssertTrue(Provenance.looksLikeDocument(["Tu apuesta", "Cuota 1.85", "Ganancia $ 185.000"]))
+        XCTAssertTrue(Provenance.looksLikeDocument(["Saldo disponible", "1.250.000"]))
         XCTAssertFalse(Provenance.looksLikeDocument(["Hola", "nos vemos mañana"]))
-    }
-
-    func testStampKeepsSizeAndMarksBottom() throws {
-        let buf = ImageBuffer(width: 400, height: 800, fill: .white)
-        let img = try XCTUnwrap(buf.makeCGImage())
-        let stamped = Provenance.stamp(img, editedRects: [CGRect(x: 100, y: 300, width: 120, height: 40)], documentLike: true)
-        let out = try XCTUnwrap(ImageBuffer(cgImage: stamped))
-        XCTAssertEqual(out.width, 400)
-        XCTAssertEqual(out.height, 800)
-        XCTAssertEqual(out.pixel(5, 5), .white)
-        XCTAssertNotEqual(out.pixel(2, 798), .white)
-        // Etiqueta "EDITADO" junto a la zona editada.
-        var tagged = false
-        for y in 260..<300 { for x in 100..<220 where out.pixel(x, y) != .white { tagged = true } }
-        XCTAssertTrue(tagged)
+        XCTAssertFalse(Provenance.looksLikeDocument(["El alfabeto", "es largo"]))
     }
 
     func testNormalImageHasNoVisibleMark() throws {
-        var buf = ImageBuffer(width: 300, height: 600, fill: RGBA(30, 60, 90))
-        buf.setPixel(10, 590, RGBA(1, 2, 3))
-        let img = try XCTUnwrap(buf.makeCGImage())
-        let stamped = Provenance.stamp(img, editedRects: [CGRect(x: 50, y: 50, width: 100, height: 30)], documentLike: false)
-        let out = try XCTUnwrap(ImageBuffer(cgImage: stamped))
-        XCTAssertEqual(out.data, buf.data)
+        for style in MarkStyle.allCases {
+            var buf = ImageBuffer(width: 300, height: 600, fill: RGBA(30, 60, 90))
+            buf.setPixel(10, 590, RGBA(1, 2, 3))
+            let img = try XCTUnwrap(buf.makeCGImage())
+            let out = Provenance.stamp(img, editedRects: [CGRect(x: 50, y: 50, width: 100, height: 30)],
+                                       documentLike: false, style: style)
+            XCTAssertEqual(try XCTUnwrap(ImageBuffer(cgImage: out)).data, buf.data, "\(style)")
+        }
+    }
+
+    func testAllStylesKeepDimensionsAndTagTheEdit() throws {
+        for style in MarkStyle.allCases {
+            let (a, b) = try stamped(style)
+            XCTAssertEqual(b.width, a.width); XCTAssertEqual(b.height, a.height)
+            // Etiqueta pequeña pegada a la zona cambiada (justo encima).
+            let above = CGRect(x: edit.minX, y: edit.minY - 40, width: edit.width, height: 40)
+            XCTAssertGreaterThan(changed(a, b, above), 0, "\(style)")
+            // La etiqueta no tapa el cambio.
+            XCTAssertEqual(changed(a, b, edit), 0, "\(style)")
+            // El centro de la imagen y la parte de arriba quedan intactos.
+            XCTAssertEqual(changed(a, b, CGRect(x: 0, y: 0, width: 1170, height: 800)), 0, "\(style)")
+        }
+    }
+
+    func testMarksAreDiscreet() throws {
+        let total = 1170.0 * 2532.0
+        for style in MarkStyle.allCases {
+            let (a, b) = try stamped(style)
+            var n = 0
+            for i in stride(from: 0, to: a.data.count, by: 4) where a.data[i] != b.data[i] || a.data[i + 1] != b.data[i + 1] { n += 1 }
+            // Menos del 1,6 % de la imagen en total.
+            XCTAssertLessThan(Double(n) / total, 0.016, "\(style)")
+        }
+    }
+
+    func testThinStripIsThin() throws {
+        let (a, b) = try stamped(.thinStrip)
+        let bottom = diffBounds(a, b).intersection(CGRect(x: 0, y: 2300, width: 1170, height: 232))
+        XCTAssertLessThanOrEqual(bottom.height, 2532 * 0.014 + 1)
+        XCTAssertEqual(bottom.width, 1170)
+    }
+
+    func testCornerSealPicksEmptyCorner() throws {
+        var base = ImageBuffer(width: 1170, height: 2532, fill: .white)
+        // Contenido "ocupado" (rayas) en la esquina inferior derecha.
+        for y in 2300..<2532 { for x in 800..<1170 where (x / 3 + y / 3) % 2 == 0 { base.setPixel(x, y, .black) } }
+        let (a, b) = try stamped(.cornerSeal, base: base)
+        let bottomLeft = CGRect(x: 0, y: 2300, width: 500, height: 232)
+        XCTAssertGreaterThan(changed(a, b, bottomLeft), 0)
+        XCTAssertEqual(changed(a, b, CGRect(x: 800, y: 2300, width: 370, height: 232)), 0)
+    }
+
+    func testCornerSealAvoidsDetectedText() throws {
+        let (_, plain) = try stamped(.cornerSeal)
+        let (a, b) = try stamped(.cornerSeal, avoid: [CGRect(x: 700, y: 2420, width: 460, height: 100)])
+        XCTAssertEqual(changed(a, b, CGRect(x: 700, y: 2420, width: 460, height: 100)), 0)
+        XCTAssertNotEqual(plain.data, b.data)
+    }
+
+    func testInlineTagOnlyHasNoCornerOrStrip() throws {
+        let (a, b) = try stamped(.inlineTag)
+        XCTAssertEqual(changed(a, b, CGRect(x: 0, y: 2300, width: 1170, height: 232)), 0)
     }
 }
 
@@ -339,5 +408,44 @@ final class HistoryTests: XCTestCase {
         for _ in 0..<5 { h.push(EditState(image: img, editedRects: [])) }
         XCTAssertEqual(h.states.count, 3)
         XCTAssertEqual(h.index, 2)
+    }
+}
+
+/// Genera imágenes de muestra de cada estilo de marca (solo si existe la variable SAMPLES_DIR).
+final class MarkSampleTests: XCTestCase {
+    func testWriteSamples() throws {
+        guard let dir = ProcessInfo.processInfo.environment["SAMPLES_DIR"] else { return }
+        try FileManager.default.createDirectory(atPath: dir, withIntermediateDirectories: true)
+        let W = 1170, H = 2532
+        var buf = ImageBuffer(width: W, height: H, fill: RGBA(242, 242, 247))
+        buf.fill(CGRect(x: 60, y: 420, width: 1050, height: 1250), color: .white, alpha: 1, cornerRadius: 40)
+        func text(_ s: String, _ size: CGFloat, _ w: FontWeight, _ x: CGFloat, _ y: CGFloat,
+                  _ c: RGBA = RGBA(28, 28, 30), _ a: TextAlign = .left) -> CGRect {
+            let st = FontStyle(weight: w, size: size, color: c, alignment: a)
+            let b = TextRenderer.inkBounds(s, style: st)
+            let ox: CGFloat = a == .right ? x - b.maxX : (a == .center ? x - b.midX : x)
+            TextRenderer.draw(s, style: st, origin: CGPoint(x: ox, y: y), in: &buf)
+            return TextLayout.inkRect(s, style: st, origin: CGPoint(x: ox, y: y)).insetBy(dx: -4, dy: -6)
+        }
+        var rects: [CGRect] = []
+        rects.append(text("9:41", 50, .semibold, 90, 110))
+        rects.append(text("Comprobante", 64, .bold, 585, 300, RGBA(28, 28, 30), .center))
+        rects.append(text("Transferencia exitosa", 46, .semibold, 585, 560, RGBA(52, 199, 89), .center))
+        let amount = text("$ 250.000", 120, .bold, 585, 760, RGBA(28, 28, 30), .center)
+        rects.append(amount)
+        let rows = [("Para", "Camilo Rey"), ("Cuenta", "Ahorros •• 4821"), ("Referencia", "M8823104"),
+                    ("Fecha", "4 nov 2026 · 4:12 p. m."), ("Costo", "$ 0")]
+        for (i, row) in rows.enumerated() {
+            let y = CGFloat(980 + i * 130)
+            rects.append(text(row.0, 40, .regular, 120, y, RGBA(110, 110, 115)))
+            rects.append(text(row.1, 40, .medium, 1050, y, RGBA(28, 28, 30), .right))
+        }
+        let base = try XCTUnwrap(buf.makeCGImage())
+        try ImageExporter.encode(base, as: .png).write(to: URL(fileURLWithPath: "\(dir)/0-original.png"))
+        for (i, style) in MarkStyle.allCases.enumerated() {
+            let out = Provenance.stamp(base, editedRects: [amount], documentLike: true, style: style, avoid: rects)
+            try ImageExporter.encode(out, as: .png)
+                .write(to: URL(fileURLWithPath: "\(dir)/\(i + 1)-\(style.rawValue).png"))
+        }
     }
 }

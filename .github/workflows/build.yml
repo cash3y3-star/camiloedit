@@ -21,7 +21,7 @@ jobs:
         run: |
           set -o pipefail
           cd Packages/ShelbyCore
-          swift test 2>&1 | tee "$GITHUB_WORKSPACE/test.log"
+          SAMPLES_DIR="$GITHUB_WORKSPACE/samples" swift test 2>&1 | tee "$GITHUB_WORKSPACE/test.log"
 
       - name: Generar proyecto Xcode
         run: |
@@ -50,6 +50,7 @@ jobs:
           cp build.log out/ 2>/dev/null || true
           grep -E "error:" build-full.log | head -n 200 > out/build-errors.log 2>/dev/null || true
           cp ShelbyPhotoEdit.ipa out/ 2>/dev/null || true
+          cp -R samples out/ 2>/dev/null || true
           echo "commit=${{ github.sha }} tests=${{ steps.tests.outcome }} build=${{ steps.build.outcome }}" > out/status.txt
           cd out
           git init -q

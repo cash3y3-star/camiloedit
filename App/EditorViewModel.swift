@@ -176,20 +176,29 @@ final class EditorViewModel: ObservableObject {
 
     // MARK: - Exportar
 
-    func export(_ format: ExportFormat) {
+    func export(_ format: ExportFormat, markStyle: MarkStyle) {
         guard let state = history.current, !state.editedRects.isEmpty else { return }
         let texts = detections.map(\.text)
+        let avoid = detections.map(\.rect)
         busy = "Exportando…"
         Task {
             do {
                 let result = try await Task.detached(priority: .userInitiated) { () throws -> (Data, Bool) in
                     let doc = Provenance.looksLikeDocument(texts)
-                    let stamped = Provenance.stamp(state.image, editedRects: state.editedRects, documentLike: doc)
+                    let stamped = Provenance.stamp(state.image, editedRects: state.editedRects, documentLike: doc,
+                                                   style: markStyle, avoid: avoid)
                     return (try ImageExporter.encode(stamped, as: format), doc)
                 }.value
                 try await PhotoSaver.save(result.0)
                 var msg = "Se guardó en \(format == .png ? "PNG" : "JPEG") con las mismas dimensiones (\(state.image.width)×\(state.image.height))."
-                if result.1 { msg += " Parece un comprobante o documento, por eso lleva la marca EDITADA y la etiqueta EDITADO en cada zona cambiada." }
+                if result.1 {
+                    msg += " Parece un comprobante, apuesta o saldo: lleva una etiqueta pequeña \"editado\" junto a cada cambio"
+                    switch markStyle {
+                    case .cornerSeal: msg += " y un sello discreto en la esquina más despejada."
+                    case .thinStrip: msg += " y una franja fina abajo."
+                    case .inlineTag: msg += "."
+                    }
+                }
                 alert = AlertItem(title: "Guardada en Fotos", message: msg)
             } catch {
                 alert = AlertItem(title: "No se pudo guardar", message: error.localizedDescription)
