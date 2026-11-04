@@ -49,7 +49,6 @@ Packages/ShelbyCore/       Motor (Swift Package, se prueba en macOS sin simulado
   Inpainter.swift          Reconstruir el fondo
   TextRenderer.swift       Dibujar con Core Text y ubicar el texto
   EditorEngine.swift       Une todo
-  Provenance.swift         Marca EDITADA
   ImageIOHelpers.swift     Abrir y exportar PNG/JPEG
   EditHistory.swift        Deshacer y rehacer
   Tests/                   Pruebas unitarias
