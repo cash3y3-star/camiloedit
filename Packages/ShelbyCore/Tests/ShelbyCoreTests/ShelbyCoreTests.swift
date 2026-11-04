@@ -274,6 +274,15 @@ final class ProvenanceTests: XCTestCase {
         for y in 260..<300 { for x in 100..<220 where out.pixel(x, y) != .white { tagged = true } }
         XCTAssertTrue(tagged)
     }
+
+    func testNormalImageHasNoVisibleMark() throws {
+        var buf = ImageBuffer(width: 300, height: 600, fill: RGBA(30, 60, 90))
+        buf.setPixel(10, 590, RGBA(1, 2, 3))
+        let img = try XCTUnwrap(buf.makeCGImage())
+        let stamped = Provenance.stamp(img, editedRects: [CGRect(x: 50, y: 50, width: 100, height: 30)], documentLike: false)
+        let out = try XCTUnwrap(ImageBuffer(cgImage: stamped))
+        XCTAssertEqual(out.data, buf.data)
+    }
 }
 
 final class ExportTests: XCTestCase {

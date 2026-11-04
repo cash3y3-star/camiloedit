@@ -3,9 +3,10 @@ import Foundation
 
 /// Identifica las imágenes exportadas como EDITADAS.
 ///
-/// - Siempre: franja visible abajo "EDITADA · SHELBY PHOTO EDIT" y la misma marca en los metadatos.
-/// - Si la captura parece un comprobante, recibo o registro: además una etiqueta "EDITADO"
-///   junto a cada zona cambiada, para que recortar la franja no la haga pasar por auténtica.
+/// - Siempre: aviso en los metadatos del archivo.
+/// - Si la captura parece un comprobante, recibo o registro: franja visible "EDITADA · SHELBY PHOTO EDIT"
+///   y una etiqueta "EDITADO" junto a cada zona cambiada, para que no pase por auténtica.
+/// - Imágenes normales (chats, publicaciones, apps): sin marca visible.
 public enum Provenance {
     public static let bannerText = "EDITADA · SHELBY PHOTO EDIT"
     public static let tagText = "EDITADO"
@@ -36,9 +37,11 @@ public enum Provenance {
     }
 
     public static func stamp(_ buf: inout ImageBuffer, editedRects: [CGRect], documentLike: Bool) {
+        // Imágenes normales: sin marca visible (solo queda el aviso en los metadatos).
+        guard documentLike else { return }
         let W = CGFloat(buf.width), H = CGFloat(buf.height)
 
-        if documentLike {
+        do {
             for r in editedRects where !r.isNull && r.width > 0 {
                 let size = max(11, min(r.height * 0.45, H * 0.03))
                 let style = FontStyle(family: .system, weight: .heavy, size: size, tracking: size * 0.05,

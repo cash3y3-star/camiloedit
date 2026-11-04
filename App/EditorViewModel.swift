@@ -188,8 +188,8 @@ final class EditorViewModel: ObservableObject {
                     return (try ImageExporter.encode(stamped, as: format), doc)
                 }.value
                 try await PhotoSaver.save(result.0)
-                var msg = "Se guardó en \(format == .png ? "PNG" : "JPEG") con las mismas dimensiones (\(state.image.width)×\(state.image.height)) y la marca EDITADA."
-                if result.1 { msg += " Parece un comprobante o documento: cada zona cambiada lleva además la etiqueta EDITADO." }
+                var msg = "Se guardó en \(format == .png ? "PNG" : "JPEG") con las mismas dimensiones (\(state.image.width)×\(state.image.height))."
+                if result.1 { msg += " Parece un comprobante o documento, por eso lleva la marca EDITADA y la etiqueta EDITADO en cada zona cambiada." }
                 alert = AlertItem(title: "Guardada en Fotos", message: msg)
             } catch {
                 alert = AlertItem(title: "No se pudo guardar", message: error.localizedDescription)

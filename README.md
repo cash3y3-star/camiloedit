@@ -19,9 +19,9 @@ Todo se procesa en el teléfono: no usa internet ni servicios externos.
 | Ajustes manuales | Tamaño, grosor, familia, espaciado, color, opacidad y alineación, con vista previa en vivo. |
 | Deshacer y rehacer | Historial de 20 pasos. |
 | Exportar | PNG (sin pérdida) o JPEG con las mismas dimensiones; se guarda en Fotos. |
-| Marca EDITADA | Toda exportación lleva una franja visible "EDITADA · SHELBY PHOTO EDIT" abajo y el aviso en los metadatos. Si la captura parece un comprobante o documento (pago, saldo, transferencia y montos), cada zona cambiada lleva además una etiqueta "EDITADO". |
+| Marca EDITADA | Las imágenes normales se guardan sin marca visible (solo un aviso en los metadatos). Si la captura parece un comprobante o documento (pago, saldo, transferencia y montos), lleva la franja "EDITADA · SHELBY PHOTO EDIT" y una etiqueta "EDITADO" en cada zona cambiada. |
 
-Fuera de la franja y de las zonas editadas, los píxeles exportados en PNG son idénticos
+Fuera de las zonas editadas (y de la marca, en comprobantes), los píxeles exportados en PNG son idénticos
 al original (lo comprueban las pruebas).
 
 ### Limitaciones conocidas
