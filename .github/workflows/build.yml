@@ -1,0 +1,65 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pruebas unitarias (ShelbyCore)
+        id: tests
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          cd Packages/ShelbyCore
+          swift test 2>&1 | tee "$GITHUB_WORKSPACE/test.log"
+
+      - name: Generar proyecto Xcode
+        run: |
+          brew install xcodegen >/dev/null
+          xcodegen generate
+
+      - name: Compilar app para iPhone (sin firmar)
+        id: build
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          xcodebuild -project ShelbyPhotoEdit.xcodeproj -scheme ShelbyPhotoEdit \
+            -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build 2>&1 | tee build-full.log | grep -E "error:|warning: unre|BUILD (SUCCEEDED|FAILED)" > build.log || true
+          grep -q "BUILD SUCCEEDED" build-full.log
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/ShelbyPhotoEdit.app Payload/
+          zip -qry ShelbyPhotoEdit.ipa Payload
+
+      - name: Publicar resultados en la rama ci
+        if: always()
+        run: |
+          mkdir out
+          cp test.log out/ 2>/dev/null || true
+          cp build.log out/ 2>/dev/null || true
+          grep -E "error:" build-full.log | head -n 200 > out/build-errors.log 2>/dev/null || true
+          cp ShelbyPhotoEdit.ipa out/ 2>/dev/null || true
+          echo "commit=${{ github.sha }} tests=${{ steps.tests.outcome }} build=${{ steps.build.outcome }}" > out/status.txt
+          cd out
+          git init -q
+          git checkout -q -b ci
+          git add -A
+          git -c user.name=ci -c user.email=ci@localhost commit -qm "ci ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci
+
+      - name: Resultado
+        if: steps.tests.outcome != 'success' || steps.build.outcome != 'success'
+        run: |
+          echo "tests=${{ steps.tests.outcome }} build=${{ steps.build.outcome }}"
+          exit 1
