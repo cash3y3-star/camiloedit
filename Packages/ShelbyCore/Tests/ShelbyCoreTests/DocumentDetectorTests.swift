@@ -184,6 +184,12 @@ final class FinancialDocumentsAreDetectedTests: XCTestCase {
         }
     }
 
+    func testCurrencyAfterTheNumber() {
+        XCTAssertEqual(DocumentDetector.analyze(texts: ["150 000 COL$"]).currencyAmounts, 1)
+        XCTAssertEqual(DocumentDetector.analyze(texts: ["25,90 €"]).currencyAmounts, 1)
+        XCTAssertEqual(DocumentDetector.analyze(texts: ["50.000 COP"]).currencyAmounts, 1)
+    }
+
     func testChatCuesDoNotCancelAClearReceipt() {
         let s = DocumentDetector.analyze(texts: ["Comprobante", "Transferencia exitosa", "$ 80.000",
                                                  "en línea", "9:41", "9:42", "9:43", "9:44", "Me gusta"])

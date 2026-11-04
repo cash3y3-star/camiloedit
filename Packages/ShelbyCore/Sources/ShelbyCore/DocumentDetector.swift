@@ -103,7 +103,7 @@ public enum DocumentDetector {
         // Las capturas de chat tienen la hora en muchos mensajes (la barra de estado aporta solo una).
         if count(text, #"\b\d{1,2}:\d{2}\b"#) >= 4 { s.chatCues.append("horas de mensajes") }
 
-        let currency = #"(\$|col\$|us\$|€)\s?\d[\d.,\s]*\d|\b(cop|usd|eur|mxn|clp|pen|ars)\s?\d[\d.,\s]*\d|\d[\d.,\s]*\d\s?(col\$|cop|usd|eur|€|pesos)\b"#
+        let currency = #"(\$|col\$|us\$|€)\s?\d[\d.,\s]*\d|\b(cop|usd|eur|mxn|clp|pen|ars)\s?\d[\d.,\s]*\d|\d[\d.,\s]*\d\s?(col\$|cop|usd|eur|€|pesos)(?![a-z0-9])"#
         s.currencyAmounts = count(text, currency)
         s.plainAmounts = count(text, #"\b\d{1,3}([.,]\d{3})+(,\d{2})?\b|\b\d{1,3}( \d{3})+\b"#)
         s.references = count(text, #"\b\d{7,}\b"#)
