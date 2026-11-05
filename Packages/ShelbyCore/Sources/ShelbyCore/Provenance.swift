@@ -84,7 +84,7 @@ public enum Provenance {
         let W = CGFloat(buf.width), H = CGFloat(buf.height)
         let size = max(8, min(W, H) * 0.0125)
         let font = FontStyle(family: .system, weight: .semibold, size: size, tracking: size * 0.02,
-                             color: .black, alignment: .left)
+                             color: .black, opacity: 0.7, alignment: .left)
         let b = TextRenderer.inkBounds(tagText, style: font)
         let padX = size * 0.45, padY = size * 0.28
         let w = b.width + padX * 2, h = b.height + padY * 2
@@ -103,8 +103,8 @@ public enum Provenance {
         }
 
         let line = max(1, (h * 0.06).rounded())
-        buf.fill(tag, color: RGBA(150, 150, 155), alpha: 0.9, cornerRadius: h / 2)
-        buf.fill(tag.insetBy(dx: line, dy: line), color: .white, alpha: 0.95, cornerRadius: h / 2 - line)
+        buf.fill(tag, color: RGBA(150, 150, 155), alpha: 0.45, cornerRadius: h / 2)
+        buf.fill(tag.insetBy(dx: line, dy: line), color: .white, alpha: 0.55, cornerRadius: h / 2 - line)
         let origin = CGPoint(x: tag.minX + padX - b.minX, y: tag.midY + b.midY)
         TextRenderer.draw(tagText, style: font, origin: origin, in: &buf)
         return tag
@@ -116,7 +116,7 @@ public enum Provenance {
         let W = CGFloat(buf.width), H = CGFloat(buf.height)
         let size = min(max(9, r.height * 0.34), max(9, H * 0.011))
         let font = FontStyle(family: .system, weight: .semibold, size: size, tracking: size * 0.02,
-                             color: .black, alignment: .left)
+                             color: .black, opacity: 0.7, alignment: .left)
         let b = TextRenderer.inkBounds(tagText, style: font)
         let padX = size * 0.45, padY = size * 0.28
         let w = b.width + padX * 2, h = b.height + padY * 2
@@ -136,8 +136,8 @@ public enum Provenance {
         guard let tag = free ?? inside.first ?? clampedFirst(candidates[0], bounds) else { return nil }
 
         let line = max(1, (h * 0.06).rounded())
-        buf.fill(tag, color: RGBA(150, 150, 155), alpha: 0.9, cornerRadius: h / 2)
-        buf.fill(tag.insetBy(dx: line, dy: line), color: .white, alpha: 0.95, cornerRadius: h / 2 - line)
+        buf.fill(tag, color: RGBA(150, 150, 155), alpha: 0.45, cornerRadius: h / 2)
+        buf.fill(tag.insetBy(dx: line, dy: line), color: .white, alpha: 0.55, cornerRadius: h / 2 - line)
         let origin = CGPoint(x: tag.minX + padX - b.minX, y: tag.midY + b.midY)
         TextRenderer.draw(tagText, style: font, origin: origin, in: &buf)
         return tag
