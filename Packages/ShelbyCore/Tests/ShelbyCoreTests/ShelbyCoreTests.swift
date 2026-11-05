@@ -300,18 +300,29 @@ final class ProvenanceTests: XCTestCase {
         }
     }
 
-    func testAllStylesKeepDimensionsAndTagTheEdit() throws {
+    func testAllStylesKeepDimensionsAndTagTheCenter() throws {
         for style in MarkStyle.allCases {
             let (a, b) = try stamped(style)
             XCTAssertEqual(b.width, a.width); XCTAssertEqual(b.height, a.height)
-            // Etiqueta pequeña pegada a la zona cambiada (justo encima).
-            let above = CGRect(x: edit.minX, y: edit.minY - 40, width: edit.width, height: 40)
-            XCTAssertGreaterThan(changed(a, b, above), 0, "\(style)")
-            // La etiqueta no tapa el cambio.
+            // Etiqueta pequeña en el centro de la imagen.
+            let center = CGRect(x: 485, y: 1166, width: 200, height: 200)
+            XCTAssertGreaterThan(changed(a, b, center), 0, "\(style)")
+            // La etiqueta no toca la zona editada.
             XCTAssertEqual(changed(a, b, edit), 0, "\(style)")
-            // El centro de la imagen y la parte de arriba quedan intactos.
+            // La parte de arriba queda intacta.
             XCTAssertEqual(changed(a, b, CGRect(x: 0, y: 0, width: 1170, height: 800)), 0, "\(style)")
         }
+    }
+
+    func testCenterTagMovesAwayFromEditInTheCenter() throws {
+        let buf = ImageBuffer(width: 1170, height: 2532, fill: .white)
+        let img = try XCTUnwrap(buf.makeCGImage())
+        let centralEdit = CGRect(x: 400, y: 1220, width: 370, height: 90)   // cambio justo en el centro
+        let out = try XCTUnwrap(ImageBuffer(cgImage: Provenance.stamp(img, editedRects: [centralEdit],
+                                                                       documentLike: true, style: .inlineTag)))
+        XCTAssertEqual(changed(buf, out, centralEdit.insetBy(dx: -2, dy: -2)), 0)
+        // Se corrió cerca del centro (arriba o abajo del cambio).
+        XCTAssertGreaterThan(changed(buf, out, CGRect(x: 485, y: 1100, width: 200, height: 330)), 0)
     }
 
     func testMarksAreDiscreet() throws {

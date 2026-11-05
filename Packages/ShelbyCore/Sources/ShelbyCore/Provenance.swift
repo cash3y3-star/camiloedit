@@ -9,7 +9,7 @@ public enum MarkStyle: String, CaseIterable, Codable {
     case cornerSeal
     /// Línea fina en el borde inferior.
     case thinStrip
-    /// Solo la etiqueta pequeña junto a cada zona cambiada.
+    /// Solo la etiqueta pequeña del centro.
     case inlineTag
 
     public var label: String {
@@ -27,8 +27,8 @@ public enum MarkStyle: String, CaseIterable, Codable {
 /// - Siempre: aviso en los metadatos del archivo.
 /// - Imágenes normales (chats, publicaciones, apps): sin marca visible.
 /// - Comprobantes, apuestas, saldos y registros financieros: identificación visible y discreta.
-///   Siempre lleva una etiqueta pequeña "editado" junto a cada zona cambiada (no se puede recortar
-///   sin recortar el cambio) y, según el estilo elegido, un sello en una esquina o una franja fina.
+///   Siempre lleva una etiqueta pequeña "editado" en el centro de la imagen, sin tocar lo editado
+///   (no se puede recortar sin dañar la captura), y según el estilo elegido una franja o un sello.
 ///
 /// Todo se dibuja encima: la imagen conserva su resolución y dimensiones.
 public enum Provenance {
@@ -65,9 +65,8 @@ public enum Provenance {
         let edits = editedRects.filter { !$0.isNull && $0.width > 0 && $0.height > 0 }
         var occupied = avoid + edits
 
-        for r in edits {
-            if let tag = drawTag(&buf, near: r, avoid: occupied) { occupied.append(tag) }
-        }
+        // Una sola etiqueta pequeña, lo más al centro posible, sin tocar lo editado ni otros textos.
+        if !edits.isEmpty, let tag = drawCenterTag(&buf, avoid: occupied) { occupied.append(tag) }
         switch style {
         case .classicBanner: drawClassicBanner(&buf)
         case .cornerSeal: drawCornerSeal(&buf, avoid: occupied)
@@ -77,6 +76,37 @@ public enum Provenance {
     }
 
     // MARK: - Piezas
+
+    /// Etiqueta pequeña "editado" en el centro de la imagen. Si el centro está ocupado (zona editada
+    /// u otro texto), se corre hacia arriba o hacia abajo hasta el espacio libre más cercano.
+    @discardableResult
+    static func drawCenterTag(_ buf: inout ImageBuffer, avoid: [CGRect]) -> CGRect? {
+        let W = CGFloat(buf.width), H = CGFloat(buf.height)
+        let size = max(8, min(W, H) * 0.0125)
+        let font = FontStyle(family: .system, weight: .semibold, size: size, tracking: size * 0.02,
+                             color: .white, alignment: .left)
+        let b = TextRenderer.inkBounds(tagText, style: font)
+        let padX = size * 0.45, padY = size * 0.28
+        let w = b.width + padX * 2, h = b.height + padY * 2
+        guard w < W, h < H else { return nil }
+        let gap = max(2, size * 0.3)
+
+        func rect(_ cy: CGFloat) -> CGRect { CGRect(x: (W - w) / 2, y: cy - h / 2, width: w, height: h) }
+        var tag = rect(H / 2)
+        var step: CGFloat = 0
+        while step <= H * 0.5 {
+            let options = step == 0 ? [rect(H / 2)] : [rect(H / 2 - step), rect(H / 2 + step)]
+            if let free = options.first(where: { c in
+                c.minY >= 0 && c.maxY <= H && !avoid.contains { $0.insetBy(dx: -gap, dy: -gap).intersects(c) }
+            }) { tag = free; break }
+            step += h / 2
+        }
+
+        buf.fill(tag, color: RGBA(176, 32, 32), alpha: 0.82, cornerRadius: h / 2)
+        let origin = CGPoint(x: tag.minX + padX - b.minX, y: tag.midY + b.midY)
+        TextRenderer.draw(tagText, style: font, origin: origin, in: &buf)
+        return tag
+    }
 
     /// Etiqueta pequeña "editado" pegada a la zona cambiada. Devuelve su rectángulo.
     @discardableResult
