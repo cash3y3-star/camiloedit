@@ -316,13 +316,21 @@ final class ProvenanceTests: XCTestCase {
 
     func testMarksAreDiscreet() throws {
         let total = 1170.0 * 2532.0
-        for style in MarkStyle.allCases {
+        for style in MarkStyle.allCases where style != .classicBanner {
             let (a, b) = try stamped(style)
             var n = 0
             for i in stride(from: 0, to: a.data.count, by: 4) where a.data[i] != b.data[i] || a.data[i + 1] != b.data[i + 1] { n += 1 }
             // Menos del 1,6 % de la imagen en total.
             XCTAssertLessThan(Double(n) / total, 0.016, "\(style)")
         }
+    }
+
+    func testClassicBannerAtBottom() throws {
+        let (a, b) = try stamped(.classicBanner)
+        let bottom = diffBounds(a, b, in: CGRect(x: 0, y: 2300, width: 1170, height: 232))
+        XCTAssertEqual(bottom.width, 1170)
+        XCTAssertEqual(bottom.height, (2532 * 0.03).rounded(), accuracy: 1)
+        XCTAssertEqual(bottom.maxY, 2532)
     }
 
     func testThinStripIsThin() throws {

@@ -32,7 +32,29 @@ public struct DocumentSignals: Equatable {
 /// y redes sociales. Se considera comprobante desde `threshold` puntos.
 public enum DocumentDetector {
     public static let threshold = 4.0
-    static let weakTerms: [String]
+
+    /// Términos que por sí solos indican un documento financiero o de apuestas (sin tildes, minúsculas).
+    static let strongTerms: [String] = [
+        // Tipos de documento y operaciones
+        "comprobante", "transferencia", "transferiste", "te transfirieron", "recibo de pago", "recibo",
+        "factura", "consignacion", "transaccion", "deposito", "retiro", "envio de dinero", "enviaste",
+        "recibiste", "pago exitoso", "pago aprobado", "saldo disponible", "saldo actual", "saldo total",
+        "extracto", "movimientos", "numero de aprobacion", "codigo de autorizacion", "cuenta de ahorros",
+        "cuenta corriente", "receipt", "invoice", "transaction", "transfer sent", "payment received",
+        // Apuestas
+        "apuesta", "apostado", "boleto", "ticket de apuesta", "reembolso potencial", "ganancia potencial",
+        "posible ganancia", "pago potencial", "cuota total", "combinada", "parlay", "cash out", "cashout",
+        // Bancos, billeteras y casas de apuestas
+        "nequi", "daviplata", "bancolombia", "davivienda", "bbva", "banco de bogota", "scotiabank",
+        "colpatria", "nubank", "rappipay", "movii", "paypal", "zelle", "western union",
+        "rushbet", "wplay", "betplay", "codere", "betsson", "bet365", "1xbet", "betano", "yajuego",
+        "luckia", "sportium", "stake.com"
+    ]
+
+    static let weakTerms: [String] = [
+        "total", "valor", "cuenta", "pago", "pagar", "saldo", "monto", "fecha", "referencia", "estado",
+        "aprobado", "aprobada", "exitoso", "exitosa", "costo", "cuota", "banco", "nit", "cedula", "balance",
+        "amount", "paid", "payment"
     ]
 
     static let chatTerms: [String] = [

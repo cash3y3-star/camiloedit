@@ -194,6 +194,7 @@ final class EditorViewModel: ObservableObject {
                 if result.1 {
                     msg += " Parece un comprobante, apuesta o saldo: lleva una etiqueta pequeña \"editado\" junto a cada cambio"
                     switch markStyle {
+                    case .classicBanner: msg += " y la franja EDITADA abajo."
                     case .cornerSeal: msg += " y un sello discreto en la esquina más despejada."
                     case .thinStrip: msg += " y una franja fina abajo."
                     case .inlineTag: msg += "."

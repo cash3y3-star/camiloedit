@@ -8,7 +8,7 @@ struct ContentView: View {
     @State private var showPhotos = false
     @State private var showFiles = false
     @State private var photoItem: PhotosPickerItem?
-    @AppStorage("markStyle") private var markStyle: MarkStyle = .cornerSeal
+    @AppStorage("markStyle2") private var markStyle: MarkStyle = .classicBanner
 
     private let background = Color(red: 0.06, green: 0.06, blue: 0.08)
 

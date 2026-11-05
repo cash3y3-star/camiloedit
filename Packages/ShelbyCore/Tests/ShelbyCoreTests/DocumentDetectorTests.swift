@@ -173,7 +173,11 @@ final class FinancialDocumentsAreDetectedTests: XCTestCase {
 
     func testTextOnlyFinancialCases() {
         let cases: [[String]] = [
-    
+            ["Comprobante de pago", "$ 50.000"], ["Transferencia exitosa", "Nequi"],
+            ["Tu apuesta", "Cuota 1.85", "Ganancia $ 185.000"], ["Saldo disponible", "1.250.000"],
+            ["Detalles de la apuesta", "Apuesta: 150 000 COL$", "Reembolso potencial: 289 500 COL$"],
+            ["Daviplata", "Enviaste $ 30.000", "Aprobado"]
+        ]
         for c in cases {
             let s = DocumentDetector.analyze(texts: c)
             XCTAssertTrue(s.isDocument, "\(c) → \(s.summary)")

@@ -1,15 +1,56 @@
 import CoreGraphics
 import Foundation
+
+/// Estilo de la identificación visible en capturas de comprobantes, apuestas, saldos y registros.
+public enum MarkStyle: String, CaseIterable, Codable {
+    /// Franja negra abajo, a todo lo ancho, como en la primera versión de la app ("EDITADA · CAMILOREY").
+    case classicBanner
+    /// Píldora pequeña en la esquina más despejada de la imagen.
+    case cornerSeal
+    /// Línea fina en el borde inferior.
+    case thinStrip
+    /// Solo la etiqueta pequeña junto a cada zona cambiada.
+    case inlineTag
+
     public var label: String {
-        switch self 
-    
+        switch self {
+        case .classicBanner: return "Franja clásica"
+        case .cornerSeal: return "Sello en esquina"
+        case .thinStrip: return "Franja fina"
+        case .inlineTag: return "Solo etiqueta"
         }
     }
 }
+
+/// Identifica las imágenes exportadas como EDITADAS.
+///
+/// - Siempre: aviso en los metadatos del archivo.
+/// - Imágenes normales (chats, publicaciones, apps): sin marca visible.
+/// - Comprobantes, apuestas, saldos y registros financieros: identificación visible y discreta.
+///   Siempre lleva una etiqueta pequeña "editado" junto a cada zona cambiada (no se puede recortar
+///   sin recortar el cambio) y, según el estilo elegido, un sello en una esquina o una franja fina.
+///
+/// Todo se dibuja encima: la imagen conserva su resolución y dimensiones.
+public enum Provenance {
+    public static let sealText = "Editada · CamiloEdit"
+    public static let stripText = "EDITADA · CamiloEdit"
+    public static let classicText = "EDITADA · CAMILOREY"
+    public static let tagText = "editado"
+    public static let metadataText = "Imagen EDITADA con CamiloEdit. No es un documento original."
+
+    /// true si los textos parecen un comprobante, apuesta, saldo o registro financiero.
+    /// Usa varias señales a la vez (ver `DocumentDetector`); una palabra suelta no basta.
+    public static func looksLikeDocument(_ texts: [String]) -> Bool {
+        DocumentDetector.analyze(texts: texts).isDocument
+    }
+
+    /// Igual, pero aprovechando las posiciones de los textos (estructura de comprobante).
+    public static func looksLikeDocument(_ detections: [DetectedText], imageWidth: CGFloat) -> Bool {
+        DocumentDetector.analyze(detections, imageWidth: imageWidth).isDocument
     }
 
     public static func stamp(_ image: CGImage, editedRects: [CGRect], documentLike: Bool,
-                             style: MarkStyle = .cornerSeal, avoid: [CGRect] = []) -> CGImage {
+                             style: MarkStyle = .classicBanner, avoid: [CGRect] = []) -> CGImage {
         guard documentLike else { return image }
         guard var buf = ImageBuffer(cgImage: image) else { return image }
         stamp(&buf, editedRects: editedRects, documentLike: documentLike, style: style, avoid: avoid)
@@ -19,7 +60,7 @@ import Foundation
     /// - Parameters:
     ///   - avoid: cajas de otros textos de la imagen; las marcas intentan no taparlas.
     public static func stamp(_ buf: inout ImageBuffer, editedRects: [CGRect], documentLike: Bool,
-                             style: MarkStyle = .cornerSeal, avoid: [CGRect] = []) {
+                             style: MarkStyle = .classicBanner, avoid: [CGRect] = []) {
         guard documentLike else { return }
         let edits = editedRects.filter { !$0.isNull && $0.width > 0 && $0.height > 0 }
         var occupied = avoid + edits
@@ -28,6 +69,7 @@ import Foundation
             if let tag = drawTag(&buf, near: r, avoid: occupied) { occupied.append(tag) }
         }
         switch style {
+        case .classicBanner: drawClassicBanner(&buf)
         case .cornerSeal: drawCornerSeal(&buf, avoid: occupied)
         case .thinStrip: drawThinStrip(&buf)
         case .inlineTag: break
@@ -95,6 +137,26 @@ import Foundation
         let origin = CGPoint(x: best.minX + padX - b.minX, y: best.midY + b.midY)
         TextRenderer.draw(sealText, style: font, origin: origin, in: &buf)
         return best
+    }
+
+    /// Franja clásica de la primera versión: negra, 3 % de la altura, texto blanco en negrita.
+    @discardableResult
+    static func drawClassicBanner(_ buf: inout ImageBuffer) -> CGRect {
+        let W = CGFloat(buf.width), H = CGFloat(buf.height)
+        let bh = max(24, (H * 0.03).rounded())
+        let banner = CGRect(x: 0, y: H - bh, width: W, height: bh)
+        buf.fill(banner, color: .black, alpha: 0.72)
+        var font = FontStyle(family: .system, weight: .bold, size: bh * 0.48, tracking: bh * 0.48 * 0.06,
+                             color: .white, alignment: .center)
+        var b = TextRenderer.inkBounds(classicText, style: font)
+        if b.width > W * 0.92 {
+            let k = (W * 0.92) / b.width
+            font.size *= k; font.tracking *= k
+            b = TextRenderer.inkBounds(classicText, style: font)
+        }
+        let origin = CGPoint(x: W / 2 - b.midX, y: H - bh / 2 + b.midY)
+        TextRenderer.draw(classicText, style: font, origin: origin, in: &buf)
+        return banner
     }
 
     /// Franja fina abajo (≈1,4 % de la altura).
