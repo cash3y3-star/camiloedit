@@ -1,0 +1,182 @@
+Building for debugging...
+[0/8] /Users/runner/work/shelby-photo-edit/shelby-photo-edit/Packages/ShelbyCore/.build/arm64-apple-macosx/debug/ShelbyCorePackageTests.derived/runner.swift
+[1/8] Write sources
+[4/8] Copying Fixtures
+[5/8] Write swift-version--79AA4F9932D1E87A.txt
+[7/20] Emitting module ShelbyCore
+[8/22] Compiling ShelbyCore Inpainter.swift
+[9/22] Compiling ShelbyCore Provenance.swift
+[10/22] Compiling ShelbyCore GlyphSegmenter.swift
+[11/22] Compiling ShelbyCore ImageBuffer.swift
+[12/22] Compiling ShelbyCore ImageIOHelpers.swift
+[13/22] Compiling ShelbyCore FontMatcher.swift
+[14/22] Compiling ShelbyCore Fonts.swift
+[15/22] Compiling ShelbyCore GlyphMetrics.swift
+[16/22] Compiling ShelbyCore DocumentDetector.swift
+[17/22] Compiling ShelbyCore EditHistory.swift
+[18/22] Compiling ShelbyCore EditorEngine.swift
+[19/22] Compiling ShelbyCore TextRecognizer.swift
+[20/22] Compiling ShelbyCore TextRenderer.swift
+[21/26] Compiling ShelbyCoreTests DocumentDetectorTests.swift
+[22/26] Compiling ShelbyCoreTests resource_bundle_accessor.swift
+[23/26] Emitting module ShelbyCoreTests
+[24/26] Compiling ShelbyCoreTests ShelbyCoreTests.swift
+[25/28] Compiling ShelbyCorePackageTests runner.swift
+[26/28] Emitting module ShelbyCorePackageTests
+[26/28] Write Objects.LinkFileList
+[27/28] Linking ShelbyCorePackageTests
+Build complete! (18.64s)
+Test Suite 'All tests' started at 2026-11-05 03:08:19.575.
+Test Suite 'ShelbyCorePackageTests.xctest' started at 2026-11-05 03:08:19.575.
+Test Suite 'EngineTests' started at 2026-11-05 03:08:19.575.
+Test Case '-[ShelbyCoreTests.EngineTests testEmptyTextJustErases]' started.
+Test Case '-[ShelbyCoreTests.EngineTests testEmptyTextJustErases]' passed (0.313 seconds).
+Test Case '-[ShelbyCoreTests.EngineTests testReplaceTextOnlyTouchesEditedRegion]' started.
+Test Case '-[ShelbyCoreTests.EngineTests testReplaceTextOnlyTouchesEditedRegion]' passed (0.354 seconds).
+Test Suite 'EngineTests' passed at 2026-11-05 03:08:20.243.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.667 (0.667) seconds
+Test Suite 'ExportTests' started at 2026-11-05 03:08:20.243.
+Test Case '-[ShelbyCoreTests.ExportTests testJPEGKeepsDimensions]' started.
+Test Case '-[ShelbyCoreTests.ExportTests testJPEGKeepsDimensions]' passed (0.008 seconds).
+Test Case '-[ShelbyCoreTests.ExportTests testPNGKeepsDimensionsAndMetadata]' started.
+Test Case '-[ShelbyCoreTests.ExportTests testPNGKeepsDimensionsAndMetadata]' passed (0.006 seconds).
+Test Suite 'ExportTests' passed at 2026-11-05 03:08:20.257.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.014 (0.014) seconds
+Test Suite 'FinancialDocumentsAreDetectedTests' started at 2026-11-05 03:08:20.257.
+Test Case '-[ShelbyCoreTests.FinancialDocumentsAreDetectedTests testBankBalance]' started.
+IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+Test Case '-[ShelbyCoreTests.FinancialDocumentsAreDetectedTests testBankBalance]' passed (1.280 seconds).
+Test Case '-[ShelbyCoreTests.FinancialDocumentsAreDetectedTests testBetSlip]' started.
+Test Case '-[ShelbyCoreTests.FinancialDocumentsAreDetectedTests testBetSlip]' passed (0.658 seconds).
+Test Case '-[ShelbyCoreTests.FinancialDocumentsAreDetectedTests testChatCuesDoNotCancelAClearReceipt]' started.
+Test Case '-[ShelbyCoreTests.FinancialDocumentsAreDetectedTests testChatCuesDoNotCancelAClearReceipt]' passed (0.002 seconds).
+Test Case '-[ShelbyCoreTests.FinancialDocumentsAreDetectedTests testCurrencyAfterTheNumber]' started.
+Test Case '-[ShelbyCoreTests.FinancialDocumentsAreDetectedTests testCurrencyAfterTheNumber]' passed (0.002 seconds).
+Test Case '-[ShelbyCoreTests.FinancialDocumentsAreDetectedTests testInvoice]' started.
+Test Case '-[ShelbyCoreTests.FinancialDocumentsAreDetectedTests testInvoice]' passed (0.667 seconds).
+Test Case '-[ShelbyCoreTests.FinancialDocumentsAreDetectedTests testRealBetScreenshot]' started.
+Test Case '-[ShelbyCoreTests.FinancialDocumentsAreDetectedTests testRealBetScreenshot]' passed (0.716 seconds).
+Test Case '-[ShelbyCoreTests.FinancialDocumentsAreDetectedTests testTextOnlyFinancialCases]' started.
+Test Case '-[ShelbyCoreTests.FinancialDocumentsAreDetectedTests testTextOnlyFinancialCases]' passed (0.006 seconds).
+Test Case '-[ShelbyCoreTests.FinancialDocumentsAreDetectedTests testTransferReceipt]' started.
+Test Case '-[ShelbyCoreTests.FinancialDocumentsAreDetectedTests testTransferReceipt]' passed (0.694 seconds).
+Test Suite 'FinancialDocumentsAreDetectedTests' passed at 2026-11-05 03:08:24.282.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 4.025 (4.026) seconds
+Test Suite 'FontMatchingTests' started at 2026-11-05 03:08:24.282.
+Test Case '-[ShelbyCoreTests.FontMatchingTests testBoldIsDetectedAsHeavy]' started.
+Test Case '-[ShelbyCoreTests.FontMatchingTests testBoldIsDetectedAsHeavy]' passed (0.614 seconds).
+Test Case '-[ShelbyCoreTests.FontMatchingTests testSystemRegularRoundTrip]' started.
+Test Case '-[ShelbyCoreTests.FontMatchingTests testSystemRegularRoundTrip]' passed (0.400 seconds).
+Test Case '-[ShelbyCoreTests.FontMatchingTests testThinTextIsNotMadeHeavy]' started.
+Test Case '-[ShelbyCoreTests.FontMatchingTests testThinTextIsNotMadeHeavy]' passed (0.557 seconds).
+Test Suite 'FontMatchingTests' passed at 2026-11-05 03:08:25.853.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 1.570 (1.570) seconds
+Test Suite 'HistoryTests' started at 2026-11-05 03:08:25.853.
+Test Case '-[ShelbyCoreTests.HistoryTests testLimit]' started.
+Test Case '-[ShelbyCoreTests.HistoryTests testLimit]' passed (0.000 seconds).
+Test Case '-[ShelbyCoreTests.HistoryTests testUndoRedo]' started.
+Test Case '-[ShelbyCoreTests.HistoryTests testUndoRedo]' passed (0.000 seconds).
+Test Suite 'HistoryTests' passed at 2026-11-05 03:08:25.853.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'ImageBufferTests' started at 2026-11-05 03:08:25.853.
+Test Case '-[ShelbyCoreTests.ImageBufferTests testDisplayP3IsPreserved]' started.
+Test Case '-[ShelbyCoreTests.ImageBufferTests testDisplayP3IsPreserved]' passed (0.000 seconds).
+Test Case '-[ShelbyCoreTests.ImageBufferTests testRoundTripIsLossless]' started.
+Test Case '-[ShelbyCoreTests.ImageBufferTests testRoundTripIsLossless]' passed (0.001 seconds).
+Test Suite 'ImageBufferTests' passed at 2026-11-05 03:08:25.855.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+Test Suite 'InpaintingTests' started at 2026-11-05 03:08:25.855.
+Test Case '-[ShelbyCoreTests.InpaintingTests testReconstructsGradient]' started.
+Test Case '-[ShelbyCoreTests.InpaintingTests testReconstructsGradient]' passed (0.205 seconds).
+Test Case '-[ShelbyCoreTests.InpaintingTests testRemovesTextOnFlatBackgroundAndKeepsTheRest]' started.
+Test Case '-[ShelbyCoreTests.InpaintingTests testRemovesTextOnFlatBackgroundAndKeepsTheRest]' passed (0.343 seconds).
+Test Suite 'InpaintingTests' passed at 2026-11-05 03:08:26.403.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.548 (0.548) seconds
+Test Suite 'LayoutTests' started at 2026-11-05 03:08:26.403.
+Test Case '-[ShelbyCoreTests.LayoutTests testAvailableWidthStopsAtNeighbor]' started.
+Test Case '-[ShelbyCoreTests.LayoutTests testAvailableWidthStopsAtNeighbor]' passed (0.000 seconds).
+Test Case '-[ShelbyCoreTests.LayoutTests testFitNeverGoesBelowHalfSize]' started.
+Test Case '-[ShelbyCoreTests.LayoutTests testFitNeverGoesBelowHalfSize]' passed (0.002 seconds).
+Test Case '-[ShelbyCoreTests.LayoutTests testFitShrinksLongText]' started.
+Test Case '-[ShelbyCoreTests.LayoutTests testFitShrinksLongText]' passed (0.001 seconds).
+Test Case '-[ShelbyCoreTests.LayoutTests testRightAlignmentKeepsRightEdge]' started.
+Test Case '-[ShelbyCoreTests.LayoutTests testRightAlignmentKeepsRightEdge]' passed (0.000 seconds).
+Test Suite 'LayoutTests' passed at 2026-11-05 03:08:26.406.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.003 (0.003) seconds
+Test Suite 'MarkSampleTests' started at 2026-11-05 03:08:26.406.
+Test Case '-[ShelbyCoreTests.MarkSampleTests testWriteSamples]' started.
+Test Case '-[ShelbyCoreTests.MarkSampleTests testWriteSamples]' passed (0.351 seconds).
+Test Suite 'MarkSampleTests' passed at 2026-11-05 03:08:26.757.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.351 (0.351) seconds
+Test Suite 'NormalImagesAreNotDocumentsTests' started at 2026-11-05 03:08:26.757.
+Test Case '-[ShelbyCoreTests.NormalImagesAreNotDocumentsTests testChat]' started.
+Test Case '-[ShelbyCoreTests.NormalImagesAreNotDocumentsTests testChat]' passed (0.727 seconds).
+Test Case '-[ShelbyCoreTests.NormalImagesAreNotDocumentsTests testCommonWordsNearNumbersAreNotEnough]' started.
+Test Case '-[ShelbyCoreTests.NormalImagesAreNotDocumentsTests testCommonWordsNearNumbersAreNotEnough]' passed (0.009 seconds).
+Test Case '-[ShelbyCoreTests.NormalImagesAreNotDocumentsTests testPhotograph]' started.
+Test Case '-[ShelbyCoreTests.NormalImagesAreNotDocumentsTests testPhotograph]' passed (0.795 seconds).
+Test Case '-[ShelbyCoreTests.NormalImagesAreNotDocumentsTests testRealTelegramScreenshot]' started.
+Test Case '-[ShelbyCoreTests.NormalImagesAreNotDocumentsTests testRealTelegramScreenshot]' passed (0.659 seconds).
+Test Case '-[ShelbyCoreTests.NormalImagesAreNotDocumentsTests testSettingsApp]' started.
+Test Case '-[ShelbyCoreTests.NormalImagesAreNotDocumentsTests testSettingsApp]' passed (0.689 seconds).
+Test Case '-[ShelbyCoreTests.NormalImagesAreNotDocumentsTests testSocialPost]' started.
+Test Case '-[ShelbyCoreTests.NormalImagesAreNotDocumentsTests testSocialPost]' passed (0.680 seconds).
+Test Suite 'NormalImagesAreNotDocumentsTests' passed at 2026-11-05 03:08:30.317.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 3.559 (3.560) seconds
+Test Suite 'ProvenanceTests' started at 2026-11-05 03:08:30.317.
+Test Case '-[ShelbyCoreTests.ProvenanceTests testAllStylesKeepDimensionsAndTagTheCenter]' started.
+Test Case '-[ShelbyCoreTests.ProvenanceTests testAllStylesKeepDimensionsAndTagTheCenter]' passed (1.615 seconds).
+Test Case '-[ShelbyCoreTests.ProvenanceTests testCenterTagMovesAwayFromEditInTheCenter]' started.
+Test Case '-[ShelbyCoreTests.ProvenanceTests testCenterTagMovesAwayFromEditInTheCenter]' passed (0.242 seconds).
+Test Case '-[ShelbyCoreTests.ProvenanceTests testClassicBannerAtBottom]' started.
+Test Case '-[ShelbyCoreTests.ProvenanceTests testClassicBannerAtBottom]' passed (0.276 seconds).
+Test Case '-[ShelbyCoreTests.ProvenanceTests testCornerSealAvoidsDetectedText]' started.
+Test Case '-[ShelbyCoreTests.ProvenanceTests testCornerSealAvoidsDetectedText]' passed (0.533 seconds).
+Test Case '-[ShelbyCoreTests.ProvenanceTests testCornerSealPicksEmptyCorner]' started.
+Test Case '-[ShelbyCoreTests.ProvenanceTests testCornerSealPicksEmptyCorner]' passed (0.251 seconds).
+Test Case '-[ShelbyCoreTests.ProvenanceTests testDocumentDetection]' started.
+Test Case '-[ShelbyCoreTests.ProvenanceTests testDocumentDetection]' passed (0.005 seconds).
+Test Case '-[ShelbyCoreTests.ProvenanceTests testInlineTagOnlyHasNoCornerOrStrip]' started.
+Test Case '-[ShelbyCoreTests.ProvenanceTests testInlineTagOnlyHasNoCornerOrStrip]' passed (0.273 seconds).
+Test Case '-[ShelbyCoreTests.ProvenanceTests testMarksAreDiscreet]' started.
+Test Case '-[ShelbyCoreTests.ProvenanceTests testMarksAreDiscreet]' passed (1.743 seconds).
+Test Case '-[ShelbyCoreTests.ProvenanceTests testNormalImageHasNoVisibleMark]' started.
+Test Case '-[ShelbyCoreTests.ProvenanceTests testNormalImageHasNoVisibleMark]' passed (0.072 seconds).
+Test Case '-[ShelbyCoreTests.ProvenanceTests testThinStripIsThin]' started.
+Test Case '-[ShelbyCoreTests.ProvenanceTests testThinStripIsThin]' passed (0.266 seconds).
+Test Suite 'ProvenanceTests' passed at 2026-11-05 03:08:35.594.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 5.277 (5.277) seconds
+Test Suite 'RecognitionTests' started at 2026-11-05 03:08:35.594.
+Test Case '-[ShelbyCoreTests.RecognitionTests testRecognizesWordsAndNumbers]' started.
+Test Case '-[ShelbyCoreTests.RecognitionTests testRecognizesWordsAndNumbers]' passed (0.387 seconds).
+Test Case '-[ShelbyCoreTests.RecognitionTests testTokenizerKeepsAmountsTogether]' started.
+Test Case '-[ShelbyCoreTests.RecognitionTests testTokenizerKeepsAmountsTogether]' passed (0.000 seconds).
+Test Suite 'RecognitionTests' passed at 2026-11-05 03:08:35.981.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.387 (0.387) seconds
+Test Suite 'SegmentationTests' started at 2026-11-05 03:08:35.981.
+Test Case '-[ShelbyCoreTests.SegmentationTests testDetectsColoredTextOnDarkBackground]' started.
+Test Case '-[ShelbyCoreTests.SegmentationTests testDetectsColoredTextOnDarkBackground]' passed (0.092 seconds).
+Test Case '-[ShelbyCoreTests.SegmentationTests testDetectsColorsAndInkOnWhite]' started.
+Test Case '-[ShelbyCoreTests.SegmentationTests testDetectsColorsAndInkOnWhite]' passed (0.072 seconds).
+Test Case '-[ShelbyCoreTests.SegmentationTests testDoesNotGrabNearbyIcon]' started.
+Test Case '-[ShelbyCoreTests.SegmentationTests testDoesNotGrabNearbyIcon]' passed (0.032 seconds).
+Test Suite 'SegmentationTests' passed at 2026-11-05 03:08:36.178.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.197 (0.197) seconds
+Test Suite 'ShelbyCorePackageTests.xctest' passed at 2026-11-05 03:08:36.178.
+	 Executed 47 tests, with 0 failures (0 unexpected) in 16.600 (16.603) seconds
+Test Suite 'All tests' passed at 2026-11-05 03:08:36.178.
+	 Executed 47 tests, with 0 failures (0 unexpected) in 16.600 (16.603) seconds
+DETECTOR [saldo] puntaje 9.0 → COMPROBANTE | fuertes ["saldo disponible", "movimientos", "cuenta de ahorros", "bancolombia"] débiles ["cuenta", "saldo"] moneda 1 cifras 1 ref 0 fechas 0 filas 0 chat [] social []
+DETECTOR [apuesta] puntaje 12.5 → COMPROBANTE | fuertes ["apuesta", "ganancia potencial", "rushbet"] débiles ["monto", "estado", "cuota"] moneda 2 cifras 2 ref 0 fechas 0 filas 3 chat [] social []
+DETECTOR [factura] puntaje 10.5 → COMPROBANTE | fuertes ["factura"] débiles ["total", "pagar", "fecha", "nit"] moneda 3 cifras 4 ref 0 fechas 1 filas 4 chat [] social []
+DETECTOR [apuesta-real] puntaje 14.5 → COMPROBANTE | fuertes ["apuesta", "boleto", "reembolso potencial"] débiles ["estado", "cuota"] moneda 3 cifras 3 ref 2 fechas 2 filas 6 chat [] social []
+DETECTOR [transferencia] puntaje 14.0 → COMPROBANTE | fuertes ["comprobante", "transferencia"] débiles ["cuenta", "fecha", "referencia", "exitosa", "costo"] moneda 1 cifras 1 ref 1 fechas 1 filas 4 chat [] social []
+DETECTOR [chat] puntaje 0.5 → normal | fuertes [] débiles ["total", "cuenta", "pago"] moneda 0 cifras 1 ref 0 fechas 0 filas 0 chat ["en linea", "horas de mensajes"] social []
+DETECTOR [fotografia] puntaje 0.0 → normal | fuertes [] débiles [] moneda 0 cifras 0 ref 0 fechas 0 filas 0 chat [] social []
+DETECTOR [telegram-real] puntaje -0.5 → normal | fuertes [] débiles ["pago"] moneda 0 cifras 0 ref 0 fechas 0 filas 1 chat [] social ["compartir"]
+DETECTOR [ajustes] puntaje 3.0 → normal | fuertes [] débiles ["valor", "cuenta"] moneda 0 cifras 0 ref 0 fechas 0 filas 3 chat [] social []
+DETECTOR [publicacion] puntaje -0.5 → normal | fuertes [] débiles ["valor"] moneda 1 cifras 2 ref 0 fechas 0 filas 0 chat [] social ["me gusta", "comentar", "comentarios", "compartir", "#etiqueta"]
+◇ Test run started.
+↳ Testing Library Version: 124.4
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests passed after 0.001 seconds.
